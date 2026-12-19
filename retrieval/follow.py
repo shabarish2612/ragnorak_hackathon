@@ -4,7 +4,40 @@ from datetime import date
 
 from ingestion import garage_status, get_chunks
 
+from . import keyword
+
 MANUAL = "16_Motor_Claims_Manual_2026.pdf"
+# Documents that other passages send the reader to by name, with no clause number to follow.
+NAMED = {
+    r"grievance (?:redressal )?policy": "14_Grievance_Redressal_Policy.pdf",
+    r"labour rate card": "26_Labour_Rate_Card_2026.xlsx",
+}
+TABLE_BELOW = re.compile(r"\btable below\b|\bthe table is reproduced\b", re.IGNORECASE)
+
+
+def pointed(text: str, hits: list[dict], allowed: list[dict], limit: int = 2) -> list[dict]:
+    """Chunks that the hits point to in words: "the table below", or another document by its name.
+
+    A named document can be long, so only its clauses closest to the question are added.
+    """
+    found, seen = [], {hit["id"] for hit in hits}
+
+    def add(chunks, reason):
+        for chunk in chunks:
+            if chunk["id"] not in seen:
+                seen.add(chunk["id"])
+                found.append({**chunk, "why": reason})
+
+    for hit in hits:
+        source = hit["metadata"]["source_file"]
+        if TABLE_BELOW.search(hit["text"]):
+            add([c for c in allowed if c["metadata"]["source_file"] == source and c["metadata"]["clause"].startswith("Schedule")
+                 and not hit["metadata"]["clause"].startswith("Schedule")], f"the table that {hit['citation']} refers to")
+        for name, file in NAMED.items():
+            if file != source and re.search(name, hit["text"], re.IGNORECASE):
+                chunks = [c for c in allowed if c["metadata"]["source_file"] == file]
+                add(keyword.search(text, chunks, limit), f"named by {hit['citation']}")
+    return found
 
 
 def linked(hits: list[dict], allowed: list[dict], limit: int = 6) -> list[dict]:

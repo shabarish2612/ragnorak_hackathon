@@ -45,9 +45,10 @@ def retrieve(text: str, user: dict, k: int = 5, history=(), day=None, stage: str
 
     pinned = follow.pinned(question)
     hits = _without(hits, pinned)[:k]
-    from_file = _rules_for_the_file(text, pinned, _without(allowed, pinned + hits))
-    linked = follow.linked(from_file + pinned + hits, allowed)
-    return Retrieved(question, pinned, hits, from_file + linked)
+    pointed = follow.pointed(text, pinned + hits, allowed)
+    from_file = _rules_for_the_file(text, pinned, _without(allowed, pinned + hits + pointed))
+    linked = follow.linked(pointed + from_file + pinned + hits, allowed)
+    return Retrieved(question, pinned, hits, pointed + from_file + linked)
 
 
 def _rules_for_the_file(text, pinned, allowed, limit=2):

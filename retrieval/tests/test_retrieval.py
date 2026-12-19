@@ -81,6 +81,23 @@ def test_a_claims_papers_lead_to_the_rule():
     assert "16_Motor_Claims_Manual_2026.pdf, section 4.7" in evidence
 
 
+def test_a_recorded_complaint_brings_the_grievance_deadline():
+    evidence = cited(retrieve("A customer complained about claim CL-26-0003158 on a recorded helpline call. "
+                              "By what date must LaneSure resolve that complaint?", EXECUTIVE))
+    assert "14_Grievance_Redressal_Policy.pdf, clause R2" in evidence[:8]  # the agent reads the first 8
+
+
+def test_a_passage_about_the_table_below_brings_the_table():
+    evidence = cited(retrieve("For private car policies that start on or after 1 January 2027, "
+                              "what depreciation will apply to plastic parts?", EXECUTIVE))
+    assert "20_Rate_Card_Addendum_RC-2027-01.pdf, Schedule A" in evidence[:8]
+
+
+def test_todays_policy_does_not_get_the_2027_table():
+    evidence = cited(retrieve("A private car policy starts today. What depreciation applies to a plastic bumper?", EXECUTIVE))
+    assert not [c for c in evidence if "RC-2027" in c]
+
+
 def test_garage_notice_for_a_past_date():
     found = retrieve("Could a customer get cashless repair at garage G-185 on 20 August 2026?", EXECUTIVE)
     assert found.pinned[0]["citation"] == "bulletin_2026-08-03.md, item 1"
