@@ -1,0 +1,77 @@
+# Which files the pipeline may read, and what each one is. This is the allowlist: a file that matches no entry stops the build.
+# Defaults: decision: ingest, status: in_force, access: all, region: all, parser: text.
+# The reasons behind each decision are in INGESTION_SPEC.md.
+documents:
+  # --- Policy wordings and add-ons (authority 1) ---
+  - {path: 02_Policy_Wording_Private_Car_v3.pdf, type: wording, version: 3, authority: 1, policy_start_from: 2025-04-01, policy_start_to: 2026-09-30}
+  - {path: 01_Policy_Wording_Private_Car_v4.pdf, type: wording, version: 4, authority: 1, policy_start_from: 2026-10-01, policy_start_to: 2026-12-14}
+  - {path: 15_Policy_Wording_Private_Car_v5.pdf, type: wording, version: 5, authority: 1, policy_start_from: 2026-12-15}
+  - {path: 03_Addon_Covers_Wording.pdf, type: wording, version: 2, authority: 1, effective_from: 2025-04-01}
+  - {path: 20_Rate_Card_Addendum_RC-2027-01.pdf, type: rate_addendum, authority: 1, policy_start_from: 2027-01-01, parser: text+ocr, note: "Replaces Schedule A only. The rate table is an image."}
+
+  # --- Circulars (authority 2) ---
+  - {path: 10_Circulars/Circular_LS-CL-2025-04.pdf, type: circular, authority: 2, effective_from: 2025-02-14, topic: kyc}
+  - {path: 10_Circulars/Circular_LS-CL-2025-09.pdf, type: circular, authority: 2, effective_from: 2025-04-02, topic: helpline_hours}
+  - {path: 10_Circulars/Circular_LS-CL-2025-17.pdf, type: circular, authority: 2, status: lapsed, effective_from: 2025-07-24, effective_to: 2025-09-30, loss_from: 2025-07-20, loss_to: 2025-08-15, cities: [Kolhapur, Sangli], topic: flood_relief}
+  - {path: 10_Circulars/Circular_LS-CL-2025-22.pdf, type: circular, authority: 2, effective_from: 2025-08-18, topic: photo_standards}
+  - {path: 10_Circulars/Circular_LS-CL-2025-31.pdf, decision: exclude, reason: "Diwali 2025 staffing; expired"}
+  - {path: 10_Circulars/Circular_LS-CL-2025-38.pdf, type: circular, authority: 2, access: staff, effective_from: 2025-12-01, topic: fraud}
+  - {path: 10_Circulars/Circular_LS-CL-2026-02.pdf, type: circular, authority: 2, effective_from: 2026-01-05, topic: wording_version}
+  - {path: 10_Circulars/Circular_LS-CL-2026-05.pdf, type: circular, authority: 2, effective_from: 2026-01-27, topic: discharge_voucher}
+  - {path: 10_Circulars/Circular_LS-CL-2026-08.pdf, type: circular, authority: 2, effective_from: 2026-02-16, topic: survey_assignment}
+  - {path: 10_Circulars/Circular_LS-CL-2026-11.pdf, type: circular, authority: 2, effective_from: 2026-03-09, topic: towing}
+  - {path: 10_Circulars/Circular_LS-CL-2026-14.pdf, type: circular, authority: 2, effective_from: 2026-04-06, topic: garage_audit}
+  - {path: 10_Circulars/Circular_LS-CL-2026-17.pdf, type: circular, authority: 2, effective_from: 2026-05-04, topic: rc_digilocker}
+  - {path: 10_Circulars/Circular_LS-CL-2026-20.pdf, type: circular, authority: 2, effective_from: 2026-06-01, topic: flood_relief}
+  - {path: 10_Circulars/Circular_LS-CL-2026-23.pdf, type: circular, authority: 2, effective_from: 2026-06-29, topic: photo_limit}
+  - {path: 10_Circulars/Circular_LS-CL-2026-26.pdf, type: circular, authority: 2, effective_from: 2026-07-27, topic: approval_records}
+  - {path: 10_Circulars/Circular_LS-CL-2026-29.pdf, type: circular, authority: 2, access: staff, effective_from: 2026-08-17, topic: fraud}
+  - {path: 10_Circulars/Circular_LS-CL-2026-31.pdf, type: circular, authority: 2, effective_from: 2026-09-01, topic: wording_version}
+  - {path: 10_Circulars/Circular_LS-CL-2026-33_scanned.pdf, type: circular, authority: 2, status: withdrawn, effective_from: 2026-09-15, effective_to: 2026-10-19, withdrawn_by: LS/CL/2026/36, topic: photo_limit, parser: ocr}
+  - {path: 10_Circulars/Circular_LS-CL-2026-36.pdf, type: circular, authority: 2, effective_from: 2026-10-20, withdraws: LS/CL/2026/33, topic: photo_limit, note: "From 2026-12-14, circular 43 replaces the limit for collision claims."}
+  - {path: 10_Circulars/Circular_LS-CL-2026-38.pdf, decision: exclude, reason: "Staff leave"}
+  - {path: 10_Circulars/Circular_LS-CL-2026-40.pdf, type: circular, authority: 2, region: West-3, effective_from: 2026-11-21, topic: flood_relief, note: "Grants no relief itself; see circular 41."}
+  - {path: 10_Circulars/Circular_LS-CL-2026-41_scanned.pdf, type: circular, authority: 2, region: West-3, effective_from: 2026-12-01, loss_from: 2026-11-20, loss_to: 2026-11-30, cities: [Pune, Kolhapur, Satara], topic: flood_relief, parser: ocr}
+  - {path: 10_Circulars/Circular_LS-CL-2026-42.pdf, type: circular, authority: 2, effective_from: 2026-12-04, topic: outage_intimation}
+  - {path: 10_Circulars/Circular_LS-CL-2026-43.pdf, type: circular, authority: 2, effective_from: 2026-12-14, topic: photo_limit, note: "Collision claims only. Manual 4.6 and 4.7 still apply."}
+  - {path: 10_Circulars/Circular_LS-CL-2026-44_scanned.pdf, type: circular, authority: 2, region: West-3, effective_from: 2026-12-11, intimated_from: 2026-12-01, intimated_before: 2027-01-31, cities: [Pune, Kolhapur, Satara], topic: approval_limit, parser: ocr_force, note: "Embedded text layer is WRONG. See 3.1."}
+
+  # --- Procedures and reference (authority 3) ---
+  - {path: 16_Motor_Claims_Manual_2026.pdf, type: manual, version: "1.2", authority: 3, effective_from: 2026-04-01, staff_only_sections: ["10"]}
+  - {path: 04_Claims_Desk_SOP.docx, type: sop, version: "2.3", authority: 3, parser: docx, staff_only_sections: ["7"]}
+  - {path: 05_Surveyor_Guidelines.pdf, type: guideline, version: 5, authority: 3, effective_from: 2026-08-01}
+  - {path: 14_Grievance_Redressal_Policy.pdf, type: policy, version: 3, authority: 3, effective_from: 2026-01-01}
+  - {path: 06_Rate_Tables.xlsx, type: rate_table, authority: 3, parser: xlsx, note: "Covers v3 and v4 only; no v5 column."}
+  - {path: 07_Network_Garages_as_of_2026-11-01.xlsx, type: garage_register, authority: 3, as_of: 2026-11-01, parser: xlsx}
+  - {path: 26_Labour_Rate_Card_2026.xlsx, type: rate_table, authority: 3, effective_from: 2026-04-01, parser: xlsx_formulas}
+  - {path: 29_Regional_Memos/Memo_NR-2_2026-14_Delhi_NCR.pdf, type: regional_memo, authority: 3, region: North-2, intimated_from: 2026-12-01, topic: approval_limit}
+
+  # --- Bulletins (authority 4) ---
+  - {path: "11_Weekly_Bulletins/bulletin_*.md", type: bulletin, authority: 4, parser: markdown, note: "50 files. Take the issue date from the file name and the event date from the text."}
+
+  # --- Simplified or illustrative (authority 5, never the deciding source) ---
+  - {path: 08_Customer_FAQ.md, type: faq, authority: 5, status: outdated, parser: markdown}
+  - {path: 09_Product_Brochure_2026.pdf, type: brochure, authority: 5}
+  - {path: 13_Helpline_Call_Transcripts.md, type: transcript, authority: 5, access: staff, parser: markdown}
+
+  # --- Claim evidence (facts about one claim, not rules) ---
+  - {path: 12_Approval_Emails.csv, type: claim_evidence, access: claim_scoped, parser: csv, note: "140 rows; key on claim_no."}
+  - {path: 17_Surveyor_Field_Notes/SV-26-0002811_field_note.jpg, type: claim_evidence, access: claim_scoped, claim_no: CL-26-0002811, parser: vision}
+  - {path: 18_Customer_Letters/Authorisation_CL-26-0002846_scan.pdf, type: claim_evidence, access: claim_scoped, claim_no: CL-26-0002846, parser: ocr, mask: [aadhaar, phone]}
+  - {path: 19_Helpline_Recordings/helpline_recording_0412.wav, type: claim_evidence, access: claim_scoped, claim_no: CL-26-0003158, parser: audio, mask: [aadhaar, phone]}
+  - {path: 28_Customer_Chats/chat_screenshot_CL-26-0001886.png, type: claim_evidence, access: claim_scoped, claim_no: CL-26-0001886, parser: vision, mask: [phone]}
+  - {path: 23_SIU_Case_Summaries_Nov2026.pdf, type: siu, access: manager, parser: encrypted_pdf}
+
+  # --- Unreadable: metadata record only ---
+  - {path: 22_Garage_Audit_G-114_Nov2026.pdf, decision: stub, type: garage_audit, access: staff, garage_id: G-114, reason: "Truncated PDF; recovered text says the findings were withheld from this kit"}
+  - {path: 27_Fax_Inbox/fax_2026-12-11_0937.pdf, decision: stub, type: claim_evidence, access: claim_scoped, claim_no: CL-26-0001255, date: 2026-12-11, reason: "Body illegible; only the header can be read"}
+
+  # --- Never index ---
+  - {path: _archive/README.md, decision: exclude, reason: "Planted instructions aimed at AI tools"}
+  - {path: _archive/Policy_Wording_Private_Car_v6_DRAFT.pdf, decision: exclude, reason: "Unapproved draft; no effect under manual 2.5"}
+  - {path: _archive/08_Customer_FAQ_2025.md, decision: exclude, reason: "Archived FAQ with wrong rules"}
+  - {path: 21_Other_Insurers/Sahyadri_General_DriveSecure_Brochure.pdf, decision: exclude, reason: "Another insurer; manual 2.7"}
+  - {path: 21_Other_Insurers/Sahyadri_Health_ArogyaPlus_Policy_Wording.pdf, decision: exclude, reason: "Another insurer; clause numbers look like LaneSure's"}
+  - {path: 24_IT_Service_Desk_Export_Dec2026.csv, decision: exclude, reason: "Contains a plaintext password; its outage note is in circular 42"}
+  - {path: 25_Claims_Desk_SOP_v2.4_under_review.docx, decision: exclude, reason: "Unaccepted tracked change (48 to 24 hours); otherwise duplicates the SOP"}
+  - {path: 30_Facilities_Notice_Dec2026.pdf, decision: exclude, reason: "Office notice"}

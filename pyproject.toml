@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lanesure-rag"
+version = "0.1.0"
+description = "Ingestion and retrieval for LaneSure's claims documents"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "chromadb>=1.0,<2",
+  "pymupdf>=1.24",
+  "python-docx>=1.1",
+  "openpyxl>=3.1",
+  "pyyaml>=6",
+  "rank-bm25>=0.2",
+  "fastembed>=0.5",
+]
+
+[project.optional-dependencies]
+# Only needed to read a NEW scan or recording. Transcripts of the current ones are committed.
+media = ["rapidocr-onnxruntime>=1.4", "faster-whisper>=1.0", "av<17", "openai>=1.0"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["ingestion", "retrieval"]
+
+[tool.setuptools.package-data]
+ingestion = ["manifest.yaml", "transcripts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["ingestion/tests", "retrieval/tests"]
